@@ -1,0 +1,9 @@
+﻿{
+    "sqltools.connections":  [
+                                 {
+                                     "database":  "d:\\NxtWave Projects\\DA Assignment\\SQL\\hotel.db",
+                                     "name":  "HotelDB",
+                                     "driver":  "SQLite"
+                                 }
+                             ]
+}

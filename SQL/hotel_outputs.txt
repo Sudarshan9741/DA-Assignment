@@ -1,0 +1,129 @@
+================================================================================
+HOTEL DATABASE OUTPUTS
+================================================================================
+
+SECTION 1: QUERY RESULTS (02_Hotel_Queries.sql)
+--------------------------------------------------------------------------------
+
+QUERY 1
+--------------------------------------------------------------------------------
+user_id | name | last_booked_room_no | last_booking_date
+--------------------------------------------------------------------------------
+21wrcxuy-14pqrs | Alex Brown | rm-202 | 2021-12-02 10:00:00
+21wrcxuy-55klmn | Priya Shah | rm-103 | 2021-11-28 20:45:00
+21wrcxuy-67erfn | John Doe | rm-102 | 2021-11-05 09:30:00
+21wrcxuy-91trmn | Jane Smith | rm-201 | 2021-11-20 18:15:00
+Row count: 4
+
+QUERY 2
+--------------------------------------------------------------------------------
+booking_id | total_billing_amount
+--------------------------------------------------------------------------------
+bk-09f3e-11ab2 | 1800.0
+bk-09f3e-22cd3 | 936.0
+bk-09f3e-44gh5 | 336.0
+Row count: 3
+
+QUERY 3
+--------------------------------------------------------------------------------
+bill_id | bill_amount
+--------------------------------------------------------------------------------
+Row count: 0
+
+QUERY 4
+--------------------------------------------------------------------------------
+month_key | item_type | item_name | total_quantity
+--------------------------------------------------------------------------------
+2021-10 | Least Ordered | Laundry Service | 1.0
+2021-10 | Most Ordered | Mix Veg | 8.0
+2021-11 | Least Ordered | Mix Veg | 3.0
+2021-11 | Most Ordered | Tawa Paratha | 14.0
+Row count: 4
+
+QUERY 5
+--------------------------------------------------------------------------------
+month_key | bill_id | user_id | name | bill_amount
+--------------------------------------------------------------------------------
+2021-10 | bl-34qhd-r7h8 | 21wrcxuy-67erfn | John Doe | 720.0
+2021-11 | bl-21nov-c2021 | 21wrcxuy-91trmn | Jane Smith | 936.0
+Row count: 2
+
+
+SECTION 2: TABLE DETAILS (hotel.db)
+--------------------------------------------------------------------------------
+Tables: booking_commercials, bookings, items, users
+
+TABLE: booking_commercials
+--------------------------------------------------------------------------------
+Columns:
+  - id (TEXT) [PK]
+  - booking_id (TEXT)
+  - bill_id (TEXT)
+  - bill_date (TEXT)
+  - item_id (TEXT)
+  - item_quantity (REAL)
+Row count: 12
+Data:
+id | booking_id | bill_id | bill_date | item_id | item_quantity
+--------------------------------------------------------------------------------
+q34r-3q4o8-q34u | bk-09f3e-95hj | bl-0a87y-q340 | 2021-10-20 12:03:22 | itm-a9e8-q8fu | 5.0
+q3o4-ahn32-o2u4 | bk-09f3e-95hj | bl-0a87y-q340 | 2021-10-20 12:03:22 | itm-a07vh-aer8 | 8.0
+134lr-oyfo8-3qk4 | bk-09f3e-11ab2 | bl-34qhd-r7h8 | 2021-10-25 12:05:37 | itm-w978-23u4 | 2.0
+34qj-k3q4h-q34k | bk-09f3e-11ab2 | bl-34qhd-r7h8 | 2021-10-25 12:05:37 | itm-k234-xy67 | 1.0
+55aa-bb11-cc22 | bk-09f3e-11ab2 | bl-11nov-b2021 | 2021-11-06 09:32:10 | itm-a9e8-q8fu | 10.0
+55aa-bb11-cc23 | bk-09f3e-11ab2 | bl-11nov-b2021 | 2021-11-06 09:32:10 | itm-w978-23u4 | 3.0
+66bb-cc22-dd33 | bk-09f3e-22cd3 | bl-21nov-c2021 | 2021-11-20 18:20:10 | itm-a9e8-q8fu | 2.0
+66bb-cc22-dd34 | bk-09f3e-22cd3 | bl-21nov-c2021 | 2021-11-20 18:20:10 | itm-w978-23u4 | 3.0
+77cc-dd33-ee44 | bk-09f3e-33ef4 | bl-30nov-d2021 | 2021-11-30 10:15:00 | itm-a07vh-aer8 | 3.0
+77cc-dd33-ee45 | bk-09f3e-33ef4 | bl-30nov-d2021 | 2021-11-30 10:15:00 | itm-k234-xy67 | 5.0
+88dd-ee44-ff55 | bk-09f3e-44gh5 | bl-28nov-e2021 | 2021-11-28 20:48:00 | itm-a9e8-q8fu | 2.0
+88dd-ee44-ff56 | bk-09f3e-44gh5 | bl-28nov-e2021 | 2021-11-28 20:48:00 | itm-w978-23u4 | 1.0
+
+TABLE: bookings
+--------------------------------------------------------------------------------
+Columns:
+  - booking_id (TEXT) [PK]
+  - booking_date (TEXT)
+  - room_no (TEXT)
+  - user_id (TEXT)
+Row count: 5
+Data:
+booking_id | booking_date | room_no | user_id
+--------------------------------------------------------------------------------
+bk-09f3e-95hj | 2021-10-15 12:00:00 | rm-bhf9-aerjn | 21wrcxuy-67erfn
+bk-09f3e-11ab2 | 2021-11-05 09:30:00 | rm-102 | 21wrcxuy-67erfn
+bk-09f3e-22cd3 | 2021-11-20 18:15:00 | rm-201 | 21wrcxuy-91trmn
+bk-09f3e-33ef4 | 2021-12-02 10:00:00 | rm-202 | 21wrcxuy-14pqrs
+bk-09f3e-44gh5 | 2021-11-28 20:45:00 | rm-103 | 21wrcxuy-55klmn
+
+TABLE: items
+--------------------------------------------------------------------------------
+Columns:
+  - item_id (TEXT) [PK]
+  - item_name (TEXT)
+  - item_rate (REAL)
+Row count: 4
+Data:
+item_id | item_name | item_rate
+--------------------------------------------------------------------------------
+itm-a9e8-q8fu | Tawa Paratha | 18.0
+itm-a07vh-aer8 | Mix Veg | 89.0
+itm-w978-23u4 | Paneer Butter Masala | 300.0
+itm-k234-xy67 | Laundry Service | 120.0
+
+TABLE: users
+--------------------------------------------------------------------------------
+Columns:
+  - user_id (TEXT) [PK]
+  - name (TEXT)
+  - phone_number (TEXT)
+  - mail_id (TEXT)
+  - billing_address (TEXT)
+Row count: 4
+Data:
+user_id | name | phone_number | mail_id | billing_address
+--------------------------------------------------------------------------------
+21wrcxuy-67erfn | John Doe | 97XXXXXXX0 | john.doe@example.com | XX, Street Y, ABC City
+21wrcxuy-91trmn | Jane Smith | 98XXXXXXX1 | jane.smith@example.com | 12, Lake View Road, ABC City
+21wrcxuy-14pqrs | Alex Brown | 96XXXXXXX2 | alex.brown@example.com | 88, Green Park, XYZ City
+21wrcxuy-55klmn | Priya Shah | 95XXXXXXX3 | priya.shah@example.com | 44, Sunrise Avenue, PQR City
